@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Large assets & source PDFs (images hosted via CDN)
+images/
+CS/
+
+# Local user activity & temporary scratch folders
+data/
+tmp_*/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# Local PDF extraction, cropping, and OCR helper scripts (not needed for hosting)
+ocr_batch.ps1
+extract_*.py
+crop_*.py
+attach_all_images.py
+save_2007.py
+apply_all_fixes.py
+build_index.py
+json/*_extracted.json
+json/*_part*.json

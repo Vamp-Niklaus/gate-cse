@@ -1,0 +1,1306 @@
+{
+  "paper": "2012 CS",
+  "total_questions": 65,
+  "questions": [
+    {
+      "question_no": 1,
+      "section": "CS",
+      "section_qno": 1,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Consider the following logical inferences. I1: If it rains then the cricket match will not be played. The cricket match was played. Inference: There was no rain. I2: If it rains then the cricket match will not be played. It did not rain. Inference: The cricket match was played. Which of the following is TRUE?",
+      "options": {
+        "A": "Both I1 and I2 are correct inferences",
+        "B": "I1 is correct but I2 is not a correct inference",
+        "C": "I1 is not correct but I2 is a correct inference",
+        "D": "Both I1 and I2 are not correct inferences"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q1.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 2,
+      "section": "CS",
+      "section_qno": 2,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Databases",
+      "question": "Which of the following is TRUE?",
+      "options": {
+        "A": "Every relation in 3NF is also in BCNF",
+        "B": "A relation R is in 3NF if every non-prime attribute of R is fully functionally dependent on every key of R",
+        "C": "Every relation in BCNF is also in 3NF",
+        "D": "No relation can be in both BCNF and 3NF"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q2.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 3,
+      "section": "CS",
+      "section_qno": 3,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Programming and Data Structures",
+      "question": "What will be the output of the following C program segment? char inChar = ‘A’ ; switch ( inChar ) { case ‘A’ : printf (“Choice A\\ n”) ; case ‘B’ : case ‘C’ : printf (“Choice B”) ; case ‘D’ : case ‘E’ : default : printf ( “ No Choice” ) ; }",
+      "options": {
+        "A": "No Choice",
+        "B": "Choice A",
+        "C": "Choice A Choice B No Choice",
+        "D": "Program gives no output as it is erroneous"
+      },
+      "answer": "Marks to All",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q3.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 4,
+      "section": "CS",
+      "section_qno": 4,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "Assuming P ≠ NP, which of the following is TRUE?",
+      "options": {
+        "A": "NP-complete = NP",
+        "B": "NP-complete ∩ P =",
+        "C": "NP-hard = NP",
+        "D": "P = NP-complete"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q4.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 5,
+      "section": "CS",
+      "section_qno": 5,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "The worst case running time to search for an element in a balanced binary search tree with n2n elements is",
+      "options": {
+        "A": "Θ (n log n)",
+        "B": "Θ (n2n)",
+        "C": "Θ (n)",
+        "D": "Θ (log n)"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q5.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 6,
+      "section": "CS",
+      "section_qno": 6,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Digital Logic",
+      "question": "The truth table X Y f (X, Y) 0 0 0 0 1 0 1 0 1 1 1 1 represents the Boolean function",
+      "options": {
+        "A": "X",
+        "B": "X + Y",
+        "C": "X ⊕ Y",
+        "D": "Y"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q6.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 7,
+      "section": "CS",
+      "section_qno": 7,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Digital Logic",
+      "question": "The decimal value 0.5 in IEEE single precision floating point representation has",
+      "options": {
+        "A": "fraction bits of 000…000 and exponent value of 0",
+        "B": "fraction bits of 000…000 and exponent value of −1",
+        "C": "fraction bits of 100…000 and exponent value of 0",
+        "D": "no exact representation"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q7.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 8,
+      "section": "CS",
+      "section_qno": 8,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Operating Systems",
+      "question": "A process executes the code fork(); fork(); fork(); The total number of child processes created is",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "7",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q8.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 9,
+      "section": "CS",
+      "section_qno": 9,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Consider the function f(x) = sin(x) in the interval x ∈ [π/4, 7π/4]. The number and location(s) of the local minima of this function are",
+      "options": {
+        "A": "One, at π/2",
+        "B": "One, at 3π/2",
+        "C": "Two, at π/2 and 3π/2",
+        "D": "Two, at π/4 and 3π/2"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q9.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 10,
+      "section": "CS",
+      "section_qno": 10,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Computer Networks",
+      "question": "The protocol data unit (PDU) for the application layer in the Internet stack is",
+      "options": {
+        "A": "Segment",
+        "B": "Datagram",
+        "C": "Message",
+        "D": "Frame"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q10.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 11,
+      "section": "CS",
+      "section_qno": 11,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Let A be the 2 × 2 matrix with elements a11 = a12 = a21 = +1 and a22 = −1. Then the eigenvalues of the matrix A19 are",
+      "options": {
+        "A": "1024 and −1024",
+        "B": "1024√2 and −1024√2",
+        "C": "4√2 and −4√2",
+        "D": "512√2 and −512√2"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q11.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 12,
+      "section": "CS",
+      "section_qno": 12,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Theory of Computation",
+      "question": "What is the complement of the language accepted by the NFA shown below? Assume Σ = {a} and ε is the empty string. a ε ε",
+      "options": {
+        "A": "∅",
+        "B": "{ε}",
+        "C": "a*",
+        "D": "{a, ε}"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q12.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 13,
+      "section": "CS",
+      "section_qno": 13,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "What is the correct translation of the following statement into mathematical logic? “Some real numbers are rational”",
+      "options": {
+        "A": "x (real(x) ∨ rational(x))",
+        "B": "x (real(x) → rational(x))",
+        "C": "x (real(x) ∧ rational(x))",
+        "D": "x (rational(x) → real(x))"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q13.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 14,
+      "section": "CS",
+      "section_qno": 14,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Databases",
+      "question": "Given the basic ER and relational models, which of the following is INCORRECT?",
+      "options": {
+        "A": "An attribute of an entity can have more than one value",
+        "B": "An attribute of an entity can be composite",
+        "C": "In a row of a relational table, an attribute can have more than one value",
+        "D": "In a row of a relational table, an attribute can have exactly one value or a NULL value"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q14.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 15,
+      "section": "CS",
+      "section_qno": 15,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Databases",
+      "question": "Which of the following statements are TRUE about an SQL query? P : An SQL query can contain a HAVING clause even if it does not have a GROUP BY clause Q : An SQL query can contain a HAVING clause only if it has a GROUP BY clause R : All attributes used in the GROUP BY clause must appear in the SELECT clause S : Not all attributes used in the GROUP BY clause need to appear in the SELECT clause",
+      "options": {
+        "A": "P and R",
+        "B": "P and S",
+        "C": "Q and R",
+        "D": "Q and S"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q15.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 16,
+      "section": "CS",
+      "section_qno": 16,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "The recurrence relation capturing the optimal execution time of the Towers of Hanoi problem with n discs is",
+      "options": {
+        "A": "T(n) = 2T(n − 2) + 2",
+        "B": "T(n) = 2T(n − 1) + n",
+        "C": "T(n) = 2T(n/2) + 1",
+        "D": "T(n) = 2T(n − 1) + 1"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q16.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 17,
+      "section": "CS",
+      "section_qno": 17,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Let G be a simple undirected planar graph on 10 vertices with 15 edges. If G is a connected graph, then the number of bounded faces in any embedding of G on the plane is equal to",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q17.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 18,
+      "section": "CS",
+      "section_qno": 18,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "Let W(n) and A(n) denote respectively, the worst case and average case running time of an algorithm executed on an input of size n. Which of the following is ALWAYS TRUE?",
+      "options": {
+        "A": "A(n) = Ω (W(n))",
+        "B": "A(n) = Θ (W(n))",
+        "C": "A(n) = O (W(n))",
+        "D": "A(n) = o (W(n))"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q18.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 19,
+      "section": "CS",
+      "section_qno": 19,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Digital Logic",
+      "question": "The amount of ROM needed to implement a 4 bit multiplier is",
+      "options": {
+        "A": "64 bits",
+        "B": "128 bits",
+        "C": "1 Kbits",
+        "D": "2 Kbits"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q19.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 20,
+      "section": "CS",
+      "section_qno": 20,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Computer Organization and Architecture",
+      "question": "Register renaming is done in pipelined processors",
+      "options": {
+        "A": "as an alternative to register allocation at compile time",
+        "B": "for efficient access to function parameters and local variables",
+        "C": "to handle certain kinds of hazards",
+        "D": "as part of address translation"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q20.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 21,
+      "section": "CS",
+      "section_qno": 21,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Consider a random variable X that takes values +1 and −1 with probability 0.5 each. The values of the cumulative distribution function F(x) at x = −1 and +1 are",
+      "options": {
+        "A": "0 and 0.5",
+        "B": "0 and 1",
+        "C": "0.5 and 1",
+        "D": "0.25 and 0.75"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q21.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 22,
+      "section": "CS",
+      "section_qno": 22,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Computer Networks",
+      "question": "Which of the following transport layer protocols is used to support electronic mail?",
+      "options": {
+        "A": "SMTP",
+        "B": "IP",
+        "C": "TCP",
+        "D": "UDP"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q22.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 23,
+      "section": "CS",
+      "section_qno": 23,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Computer Networks",
+      "question": "In the IPv4 addressing format, the number of networks allowed under Class C addresses is",
+      "options": {
+        "A": "214",
+        "B": "27",
+        "C": "221",
+        "D": "224"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q23.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 24,
+      "section": "CS",
+      "section_qno": 24,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Theory of Computation",
+      "question": "Which of the following problems are decidable? 1) Does a given program ever produce an output? 2) If L is a context-free language, then, is L also context-free? 3) If L is a regular language, then, is L also regular? 4) If L is a recursive language, then, is L also recursive?",
+      "options": {
+        "A": "1, 2, 3, 4",
+        "B": "1, 2",
+        "C": "2, 3, 4",
+        "D": "3, 4"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q24.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 25,
+      "section": "CS",
+      "section_qno": 25,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Given the language L = {ab, aa, baa}, which of the following strings are in L*? 1) abaabaaabaa 2) aaaabaaaa 3) baaaaabaaaab 4) baaaaabaa",
+      "options": {
+        "A": "1, 2 and 3",
+        "B": "2, 3 and 4",
+        "C": "1, 2 and 4",
+        "D": "1, 3 and 4"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q25.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 26,
+      "section": "CS",
+      "section_qno": 26,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Which of the following graphs is isomorphic to",
+      "options": {
+        "A": "Option (A) — see image",
+        "B": "Option (B) — see image",
+        "C": "Option (C) — see image",
+        "D": "Option (D) — see image"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q26.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 27,
+      "section": "CS",
+      "section_qno": 27,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Databases",
+      "question": "Consider the following transactions with data items P and Q initialized to zero: T1 :read (P); read (Q); if P = 0 then Q := Q + 1 ; write (Q). T2 : read (Q); read (P); if Q = 0 then P := P + 1 ; write (P). Any non-serial interleaving of T1 and T2 for concurrent execution leads to",
+      "options": {
+        "A": "a serializable schedule",
+        "B": "a schedule that is not conflict serializable",
+        "C": "a conflict serializable schedule",
+        "D": "a schedule for which a precedence graph cannot be drawn"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q27.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 28,
+      "section": "CS",
+      "section_qno": 28,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "The bisection method is applied to compute a zero of the function f(x) = x4 – x3 – x2 – 4 in the interval [1,9]. The method converges to a solution after ––––– iterations.",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "5",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q28.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 29,
+      "section": "CS",
+      "section_qno": 29,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Programming and Data Structures",
+      "question": "Let G be a weighted graph with edge weights greater than one and G' be the graph constructed by squaring the weights of edges in G. Let T and T' be the minimum spanning trees of G and G', respectively, with total weights t and t'. Which of the following statements is TRUE?",
+      "options": {
+        "A": "T' = T with total weight t' = t2",
+        "B": "T' = T with total weight t' < t2",
+        "C": "T' ≠ T but total weight t' = t2",
+        "D": "None of the above"
+      },
+      "answer": "Marks to All",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q29.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 30,
+      "section": "CS",
+      "section_qno": 30,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Digital Logic",
+      "question": "What is the minimal form of the Karnaugh map shown below? Assume that X denotes a don’t care term. ab 00 01 11 10 cd 00 1 X X 1 01 X 1 11 10 1 X",
+      "options": {
+        "A": "bd + + + +",
+        "B": "bd bc",
+        "C": "bd abcd",
+        "D": "bd bc cd"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q30.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 31,
+      "section": "CS",
+      "section_qno": 31,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Operating Systems",
+      "question": "Consider the 3 processes, P1, P2 and P3 shown in the table. Process Arrival Time Units time Required P1 0 5 P2 1 7 P3 3 4 The completion order of the 3 processes under the policies FCFS and RR2 (round robin scheduling with CPU quantum of 2 time units) are",
+      "options": {
+        "A": "FCFS: P1, P2, P3 RR2: P1, P2, P3",
+        "B": "FCFS: P1, P3, P2 RR2: P1, P3, P2",
+        "C": "FCFS: P1, P2, P3 RR2: P1, P3, P2",
+        "D": "FCFS: P1, P3, P2 RR2: P1, P2, P3"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q31.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 32,
+      "section": "CS",
+      "section_qno": 32,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Operating Systems",
+      "question": "Fetch_And_Add(X,i) is an atomic Read-Modify-Write instruction that reads the value of memory location X, increments it by the value i, and returns the old value of X. It is used in the pseudocode shown below to implement a busy-wait lock. L is an unsigned integer shared variable initialized to 0. The value of 0 corresponds to lock being available, while any non-zero value corresponds to the lock being not available. AcquireLock(L){ while (Fetch_And_Add(L,1)) L = 1; } ReleaseLock(L){ L = 0; } This implementation",
+      "options": {
+        "A": "fails as L can overflow",
+        "B": "fails as L can take on a non-zero value when the lock is actually available",
+        "C": "works correctly but may starve some processes",
+        "D": "works correctly without starvation"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q32.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 33,
+      "section": "CS",
+      "section_qno": 33,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Suppose a fair six-sided die is rolled once. If the value on the die is 1, 2, or 3, the die is rolled a second time. What is the probability that the sum total of values that turn up is at least 6?",
+      "options": {
+        "A": "10/21",
+        "B": "5/12",
+        "C": "2/3",
+        "D": "1/6"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q33.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 34,
+      "section": "CS",
+      "section_qno": 34,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Computer Networks",
+      "question": "An Internet Service Provider (ISP) has the following chunk of CIDR-based IP addresses available with it: 245.248.128.0/20. The ISP wants to give half of this chunk of addresses to Organization A, and a quarter to Organization B, while retaining the remaining with itself. Which of the following is a valid allocation of addresses to A and B?",
+      "options": {
+        "A": "245.248.136.0/21 and 245.248.128.0/22",
+        "B": "245.248.128.0/21 and 245.248.128.0/22",
+        "C": "245.248.132.0/22 and 245.248.132.0/21",
+        "D": "245.248.136.0/24 and 245.248.132.0/21"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q34.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 35,
+      "section": "CS",
+      "section_qno": 35,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Programming and Data Structures",
+      "question": "Suppose a circular queue of capacity (n −1) elements is implemented with an array of n elements. Assume that the insertion and deletion operations are carried out using REAR and FRONT as array index variables, respectively. Initially, REAR = FRONT = 0. The conditions to detect queue full and queue empty are",
+      "options": {
+        "A": "full: (REAR+1) mod n == FRONT",
+        "B": "full: (REAR+1) mod n == FRONT empty: REAR == FRONT empty: (FRONT+1) mod n == REAR",
+        "C": "full: REAR == FRONT",
+        "D": "full: (FRONT+1) mod n == REAR empty: (REAR+1) mod n == FRONT empty: REAR == FRONT"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q35.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 36,
+      "section": "CS",
+      "section_qno": 36,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Programming and Data Structures",
+      "question": "Consider the program given below, in a block-structured pseudo-language with lexical scoping and nesting of procedures permitted. Program main; Var ... Procedure A1; Var ... Call A2; End A1 Procedure A2; Var ... Procedure A21; Var ... Call A1; End A21 Call A21; End A2 Call A1; End main. Consider the calling chain: Main → A1 → A2 → A21 → A1 The correct set of activation records along with their access links is given by",
+      "options": {
+        "A": "Option (A) — see image",
+        "B": "Main",
+        "C": "A21 FRAME ACCESS",
+        "D": "POINTER LINKS Main"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q36.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 37,
+      "section": "CS",
+      "section_qno": 37,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "How many onto (or surjective) functions are there from an n-element (n ≥ 2) set to a 2-element set?",
+      "options": {
+        "A": "2n",
+        "B": "2n − 1",
+        "C": "2n − 2",
+        "D": "2(2n – 2)"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q37.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 38,
+      "section": "CS",
+      "section_qno": 38,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Let G be a complete undirected graph on 6 vertices. If vertices of G are labeled, then the number of distinct cycles of length 4 in G is equal to",
+      "options": {
+        "A": "15",
+        "B": "30",
+        "C": "90",
+        "D": "360"
+      },
+      "answer": "Marks to All",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q38.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 39,
+      "section": "CS",
+      "section_qno": 39,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "A list of n strings, each of length n, is sorted into lexicographic order using the merge-sort algorithm. The worst case running time of this computation is",
+      "options": {
+        "A": "O (n log n)",
+        "B": "O (n2 log n)",
+        "C": "O (n2 + log n)",
+        "D": "O (n2)"
+      },
+      "answer": "Marks to All",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q39.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 40,
+      "section": "CS",
+      "section_qno": 40,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "Consider the directed graph shown in the figure below. There are multiple shortest paths between vertices S and T. Which one will be reported by Dijkstra’s shortest path algorithm? Assume that, in any iteration, the shortest path to a vertex v is updated only when a strictly shorter path to v is discovered. 2 E C 1 2 G 1 A 1 3 4 4 3 7 3 S D 4 3 5 5 T 3 B F",
+      "options": {
+        "A": "SDT",
+        "B": "SBDT",
+        "C": "SACDT",
+        "D": "SACET"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q40.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 41,
+      "section": "CS",
+      "section_qno": 41,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Operating Systems",
+      "question": "A file system with 300 GByte disk uses a file descriptor with 8 direct block addresses, 1 indirect block address and 1 doubly indirect block address. The size of each disk block is 128 Bytes and the size of each disk block address is 8 Bytes. The maximum possible file size in this file system is",
+      "options": {
+        "A": "3 KBytes",
+        "B": "35 KBytes",
+        "C": "280 KBytes",
+        "D": "dependent on the size of the disk"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q41.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 42,
+      "section": "CS",
+      "section_qno": 42,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Operating Systems",
+      "question": "Consider the virtual page reference string 1, 2, 3, 2, 4, 1, 3, 2, 4, 1 on a demand paged virtual memory system running on a computer system that has main memory size of 3 page frames which are initially empty. Let LRU, FIFO and OPTIMAL denote the number of page faults under the corresponding page replacement policy. Then",
+      "options": {
+        "A": "OPTIMAL < LRU < FIFO",
+        "B": "OPTIMAL < FIFO < LRU",
+        "C": "OPTIMAL = LRU",
+        "D": "OPTIMAL = FIFO"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q42.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 43,
+      "section": "CS",
+      "section_qno": 43,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Databases",
+      "question": "Suppose R1(A, B) and R2(C, D) are two relation schemas. Let r1 and r2 be the corresponding relation instances. B is a foreign key that refers to C in R2. If data in r1 and r2 satisfy referential integrity constraints, which of the following is ALWAYS TRUE?",
+      "options": {
+        "A": "B(r1) - C(r2) =",
+        "B": "C(r2) - B(r1) =",
+        "C": "B(r1) = C(r2)",
+        "D": "B(r1) - C(r2) ≠"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q43.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 44,
+      "section": "CS",
+      "section_qno": 44,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "Consider a source computer (S) transmitting a file of size 106 bits to a destination computer",
+      "options": {
+        "A": "1005 ms",
+        "B": "1010 ms",
+        "C": "3000 ms",
+        "D": "3003 ms"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q44.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 45,
+      "section": "CS",
+      "section_qno": 45,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Computer Networks",
+      "question": "Consider an instance of TCP’s Additive Increase Multiplicative Decrease (AIMD) algorithm where the window size at the start of the slow start phase is 2 MSS and the threshold at the start of the first transmission is 8 MSS. Assume that a timeout occurs during the fifth transmission. Find the congestion window size at the end of the tenth transmission.",
+      "options": {
+        "A": "8 MSS",
+        "B": "14 MSS",
+        "C": "7 MSS",
+        "D": "12 MSS"
+      },
+      "answer": "Marks to All",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q45.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 46,
+      "section": "CS",
+      "section_qno": 46,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Theory of Computation",
+      "question": "Consider the set of strings on {0,1} in which, every substring of 3 symbols has at most two zeros. For example, 001110 and 011001 are in the language, but 100010 is not. All strings of length less than 3 are also in the language. A partially completed DFA that accepts this language is shown below. 00 0 1 01 0 0 0 1 ε q 0, 1 1 0 1 10 11 1 The missing arcs in the DFA are",
+      "options": {
+        "A": "Option (A) — see image",
+        "B": "01 10 11",
+        "C": "oo 01 10 11",
+        "D": "01 10 11"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q46.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 47,
+      "section": "CS",
+      "section_qno": 47,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Programming and Data Structures",
+      "question": "The height of a tree is defined as the number of edges on the longest path in the tree. The function shown in the pseudocode below is invoked as height(root) to compute the height of a binary tree rooted at the tree pointer root. int height (treeptr n) { if (n == NULL) return -1; if (n → left == NULL) if (n → right == NULL) return 0; else return ; // Box 1 B1 else { h1 = height (n → left); if (n → right == NULL) return (1+h1); else { h2 = height (n → right); return ; // Box 2 B2 } } } The appropriate expressions for the two boxes B1 and B2 are",
+      "options": {
+        "A": "B1: (1+height(n → right))",
+        "B": "B1: (height(n → right)) B2: (1+max(h1, h2)) B2: (1+max(h1,h2))",
+        "C": "B1: height(n → right)",
+        "D": "B1: (1+ height(n → right)) B2: max(h1, h2) B2: max(h1, h2)"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q47.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 48,
+      "section": "CS",
+      "section_qno": 48,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "What output will be generated by the given code segment?",
+      "options": {
+        "A": "3  1 / 4  1 / 4  2",
+        "B": "4  2 / 6  1 / 6  1",
+        "C": "4  2 / 6  2 / 2  0",
+        "D": "3  1 / 5  2 / 5  2"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q48.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 49,
+      "section": "CS",
+      "section_qno": 49,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Programming and Data Structures",
+      "question": "What output will be generated by the given code segment if: Line 1 is replaced by auto int a = 1; Line 2 is replaced by register int a = 2;",
+      "options": {
+        "A": "3  1 / 4  1 / 4  2",
+        "B": "4  2 / 6  1 / 6  1",
+        "C": "4  2 / 6  2 / 2  0",
+        "D": "4  2 / 4  2 / 2  0"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q49.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 50,
+      "section": "CS",
+      "section_qno": 50,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Databases",
+      "question": "How many tuples does the result of the following relational algebra expression contain? Assume that the schema of A∪B is the same as that of A. (A∪B) ⋈ A.Id > 40 ∨ C.Id < 15 C",
+      "options": {
+        "A": "7",
+        "B": "4",
+        "C": "5",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q50.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 51,
+      "section": "CS",
+      "section_qno": 51,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Databases",
+      "question": "How many tuples does the result of the following SQL query contain? SELECT A.Id FROM A WHERE A.Age > ALL (SELECT B.Age FROM B WHERE B.Name = ‘Arun’)",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "0",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q51.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 52,
+      "section": "CS",
+      "section_qno": 52,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Compiler Design",
+      "question": "The FIRST and FOLLOW sets for the non-terminals A and B are",
+      "options": {
+        "A": "= {a, b} FOLLOW",
+        "B": "= {a, b}",
+        "C": "FIRST",
+        "D": "FIRST"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q52.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 53,
+      "section": "CS",
+      "section_qno": 53,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "The appropriate entries for E1, E2, and E3 are",
+      "options": {
+        "A": "E1: S → aAbB, A → S",
+        "B": "E1: S → aAbB, S → ε E2: S → bAaB, B → S E2: S → bAaB, S → ε E3: B → S E3: S → ε",
+        "C": "E1: S → aAbB, S → ε",
+        "D": "E1: A → S, S → ε E2: S → bAaB, S → ε E2: B → S, S → ε E3: B → S E3: B → S"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q53.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 54,
+      "section": "CS",
+      "section_qno": 54,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Engineering Mathematics",
+      "question": "The number of bits in the tag field of an address is",
+      "options": {
+        "A": "11",
+        "B": "14",
+        "C": "16",
+        "D": "27"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q54.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 55,
+      "section": "CS",
+      "section_qno": 55,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "Computer Organization and Architecture",
+      "question": "The size of the cache tag directory is",
+      "options": {
+        "A": "160 Kbits",
+        "B": "136 Kbits",
+        "C": "40 Kbits",
+        "D": "32 Kbits"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q55.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 56,
+      "section": "GA",
+      "section_qno": 56,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "The cost function for a product in a firm is given by 5q2, where q is the amount of production. The firm can sell the product at a market price of 50 per unit. The number of units to be produced by the firm such that the profit is maximized is",
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "15",
+        "D": "25"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q56.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 57,
+      "section": "GA",
+      "section_qno": 57,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "Choose the most appropriate alternative from the options given below to complete the following sentence: Despite several ––––––––– the mission succeeded in its attempt to resolve the conflict.",
+      "options": {
+        "A": "attempts",
+        "B": "setbacks",
+        "C": "meetings",
+        "D": "delegations"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q57.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 58,
+      "section": "GA",
+      "section_qno": 58,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "Which one of the following options is the closest in meaning to the word given below? Mitigate",
+      "options": {
+        "A": "Diminish",
+        "B": "Divulge",
+        "C": "Dedicate",
+        "D": "Denote"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q58.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 59,
+      "section": "GA",
+      "section_qno": 59,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "Choose the grammatically INCORRECT sentence:",
+      "options": {
+        "A": "They gave us the money back less the service charges of Three Hundred rupees.",
+        "B": "This country’s expenditure is not less than that of Bangladesh.",
+        "C": "The committee initially asked for a funding of Fifty Lakh rupees, but later settled for a lesser sum.",
+        "D": "This country’s expenditure on educational reforms is very less."
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q59.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 60,
+      "section": "GA",
+      "section_qno": 60,
+      "marks": 1,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "Choose the most appropriate alternative from the options given below to complete the following sentence: Suresh’s dog is the one ––––––––– was hurt in the stampede.",
+      "options": {
+        "A": "that",
+        "B": "which",
+        "C": "who",
+        "D": "whom"
+      },
+      "answer": "Marks to All",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q60.png",
+      "neg_marks": 0.33
+    },
+    {
+      "question_no": 61,
+      "section": "GA",
+      "section_qno": 61,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "Wanted Temporary, Part-time persons for the post of Field Interviewer to conduct personal interviews to collect and collate economic data. Requirements: High School-pass, must be available for Day, Evening and Saturday work. Transportation paid, expenses reimbursed. Which one of the following is the best inference from the above advertisement?",
+      "options": {
+        "A": "Gender-discriminatory",
+        "B": "Xenophobic",
+        "C": "Not designed to make the post attractive",
+        "D": "Not gender-discriminatory"
+      },
+      "answer": "D",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q61.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 62,
+      "section": "GA",
+      "section_qno": 62,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "A political party orders an arch for the entrance to the ground in which the annual convention is being held. The profile of the arch follows the equation y = 2x – 0.1x2 where y is the height of the arch in meters. The maximum possible height of the arch is",
+      "options": {
+        "A": "8 meters",
+        "B": "10 meters",
+        "C": "12 meters",
+        "D": "14 meters"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q62.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 63,
+      "section": "GA",
+      "section_qno": 63,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "An automobile plant contracted to buy shock absorbers from two suppliers X and Y. X supplies 60% and Y supplies 40% of the shock absorbers. All shock absorbers are subjected to a quality test. The ones that pass the quality test are considered reliable. Of X’s shock absorbers, 96% are reliable. Of Y’s shock absorbers, 72% are reliable. The probability that a randomly chosen shock absorber, which is found to be reliable, is made by Y is",
+      "options": {
+        "A": "0.288",
+        "B": "0.334",
+        "C": "0.667",
+        "D": "0.720"
+      },
+      "answer": "B",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q63.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 64,
+      "section": "GA",
+      "section_qno": 64,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "Which of the following assertions are CORRECT? P: Adding 7 to each entry in a list adds 7 to the mean of the list Q: Adding 7 to each entry in a list adds 7 to the standard deviation of the list R: Doubling each entry in a list doubles the mean of the list S: Doubling each entry in a list leaves the standard deviation of the list unchanged",
+      "options": {
+        "A": "P, Q",
+        "B": "Q, R",
+        "C": "P, R",
+        "D": "R, S"
+      },
+      "answer": "C",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q64.png",
+      "neg_marks": 0.67
+    },
+    {
+      "question_no": 65,
+      "section": "GA",
+      "section_qno": 65,
+      "marks": 2,
+      "type": "MCQ",
+      "subject": "General Aptitude",
+      "question": "Given the sequence of terms, AD CG FK JP, the next term is",
+      "options": {
+        "A": "OV",
+        "B": "OW",
+        "C": "PV",
+        "D": "PW"
+      },
+      "answer": "A",
+      "explanation": null,
+      "confidence": "extracted",
+      "image": "images/2012_CS_q65.png",
+      "neg_marks": 0.67
+    }
+  ]
+}

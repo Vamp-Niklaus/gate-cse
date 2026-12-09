@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE CS PYQ & Mock Test Simulator (2007–2026)</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <!-- Top App Header (hidden during active exam mode) -->
+  <header id="app-header" class="app-header">
+    <div class="brand" id="brand-home" role="button" tabindex="0" title="Back to Mock Tests Home">
+      <div class="brand-badge">GATE CS</div>
+      <div>
+        <h1>PYQ &amp; CBT Mock Simulator</h1>
+        <span class="subtitle" id="header-meta">Loading question bank...</span>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-view="dashboard">Mock Tests</button>
+      <button class="nav-tab" data-view="bank">Subject-wise PYQs</button>
+      <button class="nav-tab" data-view="history">Past Tests &amp; Review</button>
+      <button class="nav-tab" data-view="settings">Settings</button>
+      <button class="nav-tab hidden" data-view="admin" id="nav-admin-tab">Admin</button>
+    </nav>
+    <div class="header-right">
+      <div class="user-chip" id="header-user-bar">
+        <span class="user-email-label" id="header-user-email">Guest Mode</span>
+        <button class="btn btn-sm btn-primary" id="btn-open-auth">Sign In</button>
+        <button class="btn btn-sm btn-outline hidden" id="btn-logout">Logout</button>
+      </div>
+      <div class="save-indicator" id="save-indicator">Saved</div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: DASHBOARD & MOCK TEST LAUNCHER -->
+  <main id="view-dashboard" class="view active">
+    <section class="stats-grid" id="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total PYQs</div>
+        <div class="stat-value" id="stat-total-qs">–</div>
+        <div class="stat-sub" id="stat-papers-sub">2007 – 2026 (32 Papers)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Mock Tests Taken</div>
+        <div class="stat-value" id="stat-tests-taken">0</div>
+        <div class="stat-sub" id="stat-tests-paused">0 in progress</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Questions Practiced</div>
+        <div class="stat-value" id="stat-practiced">0</div>
+        <div class="stat-sub" id="stat-bookmarks">0 bookmarked</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg Mock Accuracy</div>
+        <div class="stat-value" id="stat-accuracy">–</div>
+        <div class="stat-sub">Across graded tests</div>
+      </div>
+    </section>
+
+    <div class="two-col-layout">
+      <!-- Custom Subject Mock Builder -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Start Custom / Subject-wise Mock Test</h2>
+          <span class="badge badge-blue">Customizable</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custom-subject">Subject</label>
+            <select id="custom-subject">
+              <option value="ALL">All Subjects (Mixed)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custom-year">Year Range</label>
+            <select id="custom-year">
+              <option value="ALL">All Years (2007–2026)</option>
+              <option value="RECENT5">Recent 5 Years (2022–2026)</option>
+              <option value="RECENT10">Last 10 Years (2017–2026)</option>
+              <option value="WITH_KEYS">Only Papers with Official Keys</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custom-count">Number of Questions</label>
+            <select id="custom-count">
+              <option value="10">10 Questions</option>
+              <option value="20" selected>20 Questions</option>
+              <option value="30">30 Questions</option>
+              <option value="50">50 Questions</option>
+              <option value="65">65 Questions (Full Length)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custom-duration">Time Limit (Minutes)</label>
+            <input type="number" id="custom-duration" value="45" min="5" max="240" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="custom-shuffle" checked /> Shuffle questions
+          </label>
+          <button class="btn btn-primary" id="btn-start-custom">Start Custom Mock Test</button>
+        </div>
+      </section>
+
+      <!-- Resume In-Progress Tests -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>In-Progress / Paused Tests</h2>
+          <span class="badge badge-amber" id="paused-count-badge">0</span>
+        </div>
+        <div id="paused-tests-list" class="list-stack">
+          <p class="empty-state">No paused mock tests. Start a paper or custom mock to begin!</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full Official Papers Grid -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Full Official GATE CS Papers (180 Min CBT Mode)</h2>
+        <div class="filter-inline">
+          <input type="text" id="paper-search" placeholder="Filter year (e.g. 2024, 2016)..." />
+        </div>
+      </div>
+      <div id="papers-grid" class="papers-grid"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: SUBJECT-WISE PYQ BANK -->
+  <main id="view-bank" class="view">
+    <section class="panel bank-toolbar">
+      <div class="bank-filters">
+        <div class="custom-select" id="bank-subject-picker">
+          <input type="hidden" id="bank-subject" value="ALL" />
+          <button type="button" class="custom-select-trigger" id="bank-subject-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="bank-subject-label">All Subjects</span>
+            <span class="custom-select-arrow">&#9662;</span>
+          </button>
+          <div class="custom-select-menu hidden" id="bank-subject-menu" role="listbox"></div>
+        </div>
+        <div class="custom-select" id="bank-paper-picker">
+          <input type="hidden" id="bank-paper" value="ALL" />
+          <button type="button" class="custom-select-trigger" id="bank-paper-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="bank-paper-label">All</span>
+            <span class="custom-select-arrow">&#9662;</span>
+          </button>
+          <div class="custom-select-menu hidden" id="bank-paper-menu" role="listbox"></div>
+        </div>
+        <div class="custom-select" id="bank-type-picker">
+          <input type="hidden" id="bank-type" value="ALL" />
+          <button type="button" class="custom-select-trigger" id="bank-type-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="bank-type-label">All Types</span>
+            <span class="custom-select-arrow">&#9662;</span>
+          </button>
+          <div class="custom-select-menu hidden" id="bank-type-menu" role="listbox"></div>
+        </div>
+        <div class="custom-select" id="bank-status-picker">
+          <input type="hidden" id="bank-status" value="ALL" />
+          <button type="button" class="custom-select-trigger" id="bank-status-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="bank-status-label">All Status</span>
+            <span class="custom-select-arrow">&#9662;</span>
+          </button>
+          <div class="custom-select-menu hidden" id="bank-status-menu" role="listbox"></div>
+        </div>
+        <input type="text" id="bank-search" placeholder="Search question text (e.g. deadlock, AVL, TCP)..." />
+      </div>
+      <div class="bank-meta">
+        <div class="bank-meta-left">
+          <span id="bank-active-paper-badge" class="badge badge-blue">Current: All</span>
+          <span id="bank-result-count">0 questions</span>
+        </div>
+        <div class="pagination-controls">
+          <button class="btn btn-sm" id="bank-prev">&laquo; Prev</button>
+          <span id="bank-page-info">Page 1</span>
+          <button class="btn btn-sm" id="bank-next">Next &raquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="bank-list" class="bank-list"></div>
+    <div class="panel bank-bottom-bar" id="bank-bottom-bar">
+      <span id="bank-result-count-bottom">0 questions</span>
+      <div class="pagination-controls">
+        <button class="btn btn-sm" id="bank-prev-bottom">&laquo; Prev</button>
+        <span id="bank-page-info-bottom">Page 1</span>
+        <button class="btn btn-sm" id="bank-next-bottom">Next &raquo;</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: PAST TESTS & REVIEW -->
+  <main id="view-history" class="view">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Attempted Mock Tests</h2>
+        <span class="subtitle">Click any test to review questions, answers, and subject breakdown</span>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 4: REAL GATE CBT EXAM INTERFACE -->
+  <section id="view-exam" class="exam-shell hidden">
+    <div class="exam-topbar">
+      <div class="exam-title-wrap">
+        <span class="badge badge-blue" id="exam-mode-badge">MOCK TEST</span>
+        <strong id="exam-title">GATE CS 2024 CS1</strong>
+      </div>
+      <div class="exam-tools">
+        <button class="btn btn-sm btn-outline" id="btn-calc-toggle" title="Scientific Calculator">Calculator</button>
+        <button class="btn btn-sm btn-outline" id="btn-qp-toggle" title="View all questions">Question Paper</button>
+        <div class="timer-box" id="exam-timer-box">
+          <span class="timer-label">Time Left:</span>
+          <span class="timer-clock" id="exam-timer">03:00:00</span>
+        </div>
+        <button class="btn btn-sm btn-amber" id="btn-pause-exam">Pause &amp; Save</button>
+        <button class="btn btn-sm btn-danger" id="btn-submit-exam">Submit Test</button>
+      </div>
+    </div>
+
+    <div class="exam-body">
+      <!-- Left: Question Workspace -->
+      <div class="exam-main">
+        <div class="exam-sections-bar" id="exam-sections-bar"></div>
+        <div class="exam-q-header">
+          <div class="q-header-left">
+            <span class="q-num-badge" id="exam-q-num">Question No. 1</span>
+            <span class="badge" id="exam-q-subject">Subject</span>
+            <span class="badge" id="exam-q-paper">2024_CS1</span>
+          </div>
+          <div class="q-header-right">
+            <span class="marks-pill" id="exam-q-marks">Marks: +1 / -0.33</span>
+            <span class="type-pill" id="exam-q-type">MCQ</span>
+            <button class="btn-icon" id="exam-bookmark-btn" title="Bookmark question">&#9734;</button>
+          </div>
+        </div>
+
+        <div class="exam-q-scroll">
+          <div class="q-text-block" id="exam-q-text"></div>
+
+          <div class="q-image-wrap hidden" id="exam-q-image-wrap">
+            <div class="q-image-bar">
+              <span>Question Figure / Scan</span>
+              <div>
+                <button class="btn btn-xs" id="btn-toggle-img">Hide Image</button>
+                <button class="btn btn-xs" id="btn-zoom-img">Zoom</button>
+              </div>
+            </div>
+            <img id="exam-q-image" src="" alt="Question figure" />
+          </div>
+
+          <div class="exam-options-area" id="exam-options-area"></div>
+        </div>
+
+        <div class="exam-footer">
+          <div class="footer-left">
+            <button class="btn btn-purple" id="btn-mark-review">Mark for Review &amp; Next</button>
+            <button class="btn btn-outline" id="btn-clear-resp">Clear Response</button>
+          </div>
+          <div class="footer-right">
+            <button class="btn btn-outline" id="btn-prev-q">&laquo; Previous</button>
+            <button class="btn btn-success" id="btn-save-next">Save &amp; Next &raquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: GATE Question Palette -->
+      <aside class="exam-sidebar">
+        <div class="palette-legend">
+          <div class="legend-item"><span class="p-dot p-answered" id="cnt-answered">0</span> Answered</div>
+          <div class="legend-item"><span class="p-dot p-not-ans" id="cnt-not-ans">0</span> Not Answered</div>
+          <div class="legend-item"><span class="p-dot p-not-vis" id="cnt-not-vis">0</span> Not Visited</div>
+          <div class="legend-item"><span class="p-dot p-marked" id="cnt-marked">0</span> Marked</div>
+          <div class="legend-item legend-wide"><span class="p-dot p-ans-marked" id="cnt-ans-marked">0</span> Answered &amp; Marked</div>
+        </div>
+        <div class="palette-title">Question Palette</div>
+        <div class="palette-grid" id="exam-palette-grid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 5: TEST REVIEW & ANALYTICS -->
+  <section id="view-review" class="view hidden">
+    <div class="panel review-summary-panel" id="review-summary"></div>
+    <div class="panel review-toolbar">
+      <div class="review-filters">
+        <button class="btn btn-sm active" data-rfilter="ALL">All</button>
+        <button class="btn btn-sm" data-rfilter="CORRECT">Correct</button>
+        <button class="btn btn-sm" data-rfilter="WRONG">Incorrect</button>
+        <button class="btn btn-sm" data-rfilter="UNATTEMPTED">Unattempted</button>
+        <button class="btn btn-sm" data-rfilter="MARKED">Marked</button>
+      </div>
+      <button class="btn btn-sm btn-outline" id="btn-back-history">&larr; Back to Past Tests</button>
+    </div>
+    <div id="review-questions-list" class="bank-list review-questions-wrap"></div>
+  </section>
+
+  <!-- VIEW 5: SETTINGS & ACCOUNT -->
+  <main id="view-settings" class="view">
+    <div class="settings-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Appearance Theme</h2>
+          <span class="badge badge-blue" id="theme-status-badge">Light Mode</span>
+        </div>
+        <p class="empty-state">Choose between crisp CBT Daylight mode or eye-friendly Dark mode. Synced to your account automatically.</p>
+        <div class="theme-picker">
+          <button type="button" class="theme-card active" data-theme-choice="light" id="btn-theme-light">
+            <span class="theme-swatch theme-swatch-light"></span>
+            <div>
+              <strong>Light Mode</strong>
+              <small>Clean TCS iON GATE CBT daylight surface</small>
+            </div>
+          </button>
+          <button type="button" class="theme-card" data-theme-choice="dark" id="btn-theme-dark">
+            <span class="theme-swatch theme-swatch-dark"></span>
+            <div>
+              <strong>Dark Mode</strong>
+              <small>Low-glare slate theme for late-night practice</small>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Account Profile &amp; Email</h2>
+          <span class="badge" id="settings-role-badge">Guest</span>
+        </div>
+        <div id="settings-guest-notice" class="empty-state">
+          Sign in or create an account to save your tests, practice stats, bookmarks, email, and theme across devices in MongoDB.
+          <div style="margin-top: 10px;">
+            <button type="button" class="btn btn-primary" id="btn-settings-open-auth">Sign In / Create Account</button>
+          </div>
+        </div>
+        <form id="settings-profile-form" class="settings-form hidden">
+          <div class="form-group">
+            <label for="set-name">Display Name</label>
+            <input type="text" id="set-name" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="set-email">Account Email</label>
+            <input type="email" id="set-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-actions">
+            <span class="form-msg" id="settings-profile-msg"></span>
+            <button type="submit" class="btn btn-primary">Save Email &amp; Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="settings-password-panel">
+        <div class="panel-header">
+          <h2>Reset / Change Password</h2>
+        </div>
+        <form id="settings-password-form" class="settings-form">
+          <div class="form-group">
+            <label for="set-new-pass">New Password</label>
+            <input type="text" id="set-new-pass" placeholder="Enter new password (min 3 chars)" />
+          </div>
+          <div class="form-group">
+            <label for="set-confirm-pass">Confirm New Password</label>
+            <input type="text" id="set-confirm-pass" placeholder="Re-enter new password" />
+          </div>
+          <div class="form-actions">
+            <span class="form-msg" id="settings-pass-msg"></span>
+            <button type="submit" class="btn btn-amber">Update Password</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- VIEW 6: ADMIN USER DIRECTORY -->
+  <main id="view-admin" class="view">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Admin Panel — Registered Users &amp; Passwords</h2>
+          <span class="subtitle">View registered accounts, plain-text passwords (for forgotten-account support), and per-user GATE progress</span>
+        </div>
+        <div class="review-filters">
+          <input type="text" id="admin-search" placeholder="Search email or name..." />
+          <button type="button" class="btn btn-sm btn-primary" id="btn-admin-refresh">Refresh</button>
+        </div>
+      </div>
+      <div class="stats-grid" id="admin-stats-grid"></div>
+      <div class="table-scroll">
+        <table class="subj-table admin-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Password</th>
+              <th>Role</th>
+              <th>Theme</th>
+              <th>Tests</th>
+              <th>Practiced (Solved)</th>
+              <th>Bookmarks</th>
+              <th>Created</th>
+              <th>Quick Reset</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: Login / Signup -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-auth-box">
+      <div class="panel-header">
+        <h3 id="auth-modal-title">Sign In to GATE CS Simulator</h3>
+        <button class="modal-close" id="auth-close">&times;</button>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login" id="tab-auth-login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup" id="tab-auth-signup">Create Account</button>
+      </div>
+      <form id="auth-form" class="settings-form">
+        <div class="form-group hidden" id="auth-name-group">
+          <label for="auth-name">Name</label>
+          <input type="text" id="auth-name" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" required placeholder="student@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required placeholder="Enter password" />
+        </div>
+        <div class="auth-error hidden" id="auth-error"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="auth-guest-btn">Continue as Guest</button>
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Image Lightbox -->
+  <div id="img-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-img-box">
+      <div class="img-modal-scroll" id="img-modal-scroll">
+        <img id="img-modal-src" src="" alt="Zoomed question" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GATE Virtual Scientific Calculator -->
+  <div id="calc-modal" class="calc-floating hidden">
+    <div class="calc-header">
+      <span>GATE Scientific Calculator</span>
+      <button class="modal-close" id="calc-close">&times;</button>
+    </div>
+    <input type="text" id="calc-display" class="calc-display" value="0" readonly />
+    <div class="calc-keys" id="calc-keys"></div>
+  </div>
+
+  <!-- MODAL: Question Paper Overview -->
+  <div id="qp-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-qp-box">
+      <div class="panel-header">
+        <h3>Question Paper Overview</h3>
+        <button class="modal-close" id="qp-close">&times;</button>
+      </div>
+      <div id="qp-list" class="qp-list"></div>
+    </div>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
