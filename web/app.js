@@ -281,6 +281,7 @@ function switchView(viewName) {
   $("view-exam").classList.add("hidden");
   $("view-review").classList.add("hidden");
   $("app-header").classList.remove("hidden");
+  $("app-footer")?.classList.remove("hidden");
 
   const target = $(`view-${viewName}`);
   if (target) target.classList.add("active");
@@ -587,6 +588,13 @@ function renderBankPage() {
   $("bank-result-count-bottom").textContent = `${total} questions matching`;
   $("bank-page-info-bottom").textContent = `Page ${state.bankPage} of ${maxPage}`;
 
+  const isFirst = state.bankPage <= 1;
+  const isLast = state.bankPage >= maxPage;
+  if ($("bank-prev")) $("bank-prev").disabled = isFirst;
+  if ($("bank-prev-bottom")) $("bank-prev-bottom").disabled = isFirst;
+  if ($("bank-next")) $("bank-next").disabled = isLast;
+  if ($("bank-next-bottom")) $("bank-next-bottom").disabled = isLast;
+
   const listEl = $("bank-list");
   if (slice.length === 0) {
     listEl.innerHTML = '<div class="panel"><p class="empty-state">No questions match these filters.</p></div>';
@@ -757,6 +765,7 @@ function launchExam({ id, title, mode, questionIds, durationSec, remainingSec, r
   }
 
   $("app-header").classList.add("hidden");
+  $("app-footer")?.classList.add("hidden");
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   $("view-review").classList.add("hidden");
   $("view-exam").classList.remove("hidden");
@@ -1158,6 +1167,7 @@ window.openReview = function (testId) {
   document.querySelectorAll("[data-rfilter]").forEach((b) => b.classList.toggle("active", b.dataset.rfilter === "ALL"));
 
   $("app-header").classList.remove("hidden");
+  $("app-footer")?.classList.remove("hidden");
   $("view-exam").classList.add("hidden");
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   $("view-review").classList.remove("hidden");

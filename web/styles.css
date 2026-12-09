@@ -924,3 +924,30 @@ html.modal-open, body.modal-open { overflow: hidden; }
 .calc-keys button:hover { background: #475569; }
 .calc-keys button.op { background: #2563eb; }
 .calc-keys button.eq { background: #16a34a; }
+
+/* Footer & Disabled Pagination */
+.app-footer {
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.app-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+.btn:disabled,
+.pagination-controls .btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
