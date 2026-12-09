@@ -1,5 +1,9 @@
+import base64
 import json
 import os
+import time
+import urllib.request
+import urllib.error
 import http.cookies
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
@@ -25,6 +29,31 @@ ACTIVITY_FILE = os.path.join(DATA_DIR, "user_activity.json")
 ALL_QUESTIONS_FILE = os.path.join(ROOT_DIR, "json", "all_questions.json")
 
 _QUESTIONS_CACHE = None
+_B2_AUTH_CACHE = {"token": None, "download_url": None, "expires_at": 0}
+
+
+def _get_b2_auth(force_refresh=False):
+    bucket = os.environ.get("BucketName")
+    kid = os.environ.get("keyID")
+    akey = os.environ.get("applicationKey")
+    if not (bucket and kid and akey):
+        return None, None, None
+
+    now = time.time()
+    if not force_refresh and _B2_AUTH_CACHE["token"] and now < _B2_AUTH_CACHE["expires_at"]:
+        return bucket, _B2_AUTH_CACHE["download_url"], _B2_AUTH_CACHE["token"]
+
+    creds = base64.b64encode(f"{kid}:{akey}".encode("utf-8")).decode("ascii")
+    req = urllib.request.Request(
+        "https://api.backblazeb2.com/b2api/v2/b2_authorize_account",
+        headers={"Authorization": f"Basic {creds}"},
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    _B2_AUTH_CACHE["token"] = data["authorizationToken"]
+    _B2_AUTH_CACHE["download_url"] = data["downloadUrl"]
+    _B2_AUTH_CACHE["expires_at"] = now + 12 * 3600
+    return bucket, _B2_AUTH_CACHE["download_url"], _B2_AUTH_CACHE["token"]
 
 
 def init_storage():
@@ -129,6 +158,34 @@ class GateHandler(SimpleHTTPRequestHandler):
         if path == "/":
             self.path = "/web/index.html"
             return super().do_GET()
+
+        if path.startswith("/images/"):
+            bucket, dl_url, b2_token = _get_b2_auth()
+            if bucket and dl_url and b2_token:
+                rel_path = path.lstrip("/")
+                b2_file_url = f"{dl_url}/file/{bucket}/{rel_path}"
+                for attempt in range(2):
+                    try:
+                        req = urllib.request.Request(b2_file_url, headers={"Authorization": b2_token})
+                        with urllib.request.urlopen(req, timeout=15) as resp:
+                            img_bytes = resp.read()
+                            ctype = resp.headers.get("Content-Type", "image/png")
+                        self.send_response(200)
+                        self.send_header("Content-Type", ctype)
+                        self.send_header("Content-Length", str(len(img_bytes)))
+                        self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+                        self.end_headers()
+                        self.wfile.write(img_bytes)
+                        return
+                    except urllib.error.HTTPError as e:
+                        if e.code == 401 and attempt == 0:
+                            _, dl_url, b2_token = _get_b2_auth(force_refresh=True)
+                            continue
+                        if e.code == 404:
+                            break
+                        return self._send_json(502, {"error": f"B2 error {e.code}"})
+                    except Exception:
+                        break
 
         if path == "/api/questions":
             try:
