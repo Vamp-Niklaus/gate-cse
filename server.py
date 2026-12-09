@@ -319,9 +319,10 @@ class GateHandler(SimpleHTTPRequestHandler):
 
 def main():
     init_storage()
+    host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", 8000))
-    server = ThreadingHTTPServer(("127.0.0.1", port), GateHandler)
-    print(f"GATE Simulator running at http://127.0.0.1:{port}")
+    server = ThreadingHTTPServer((host, port), GateHandler)
+    print(f"GATE Simulator running at http://{host}:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
