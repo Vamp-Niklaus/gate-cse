@@ -6,7 +6,7 @@ import urllib.request
 import urllib.error
 import http.cookies
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 
 from db_mongo import (
     get_db,
@@ -14,6 +14,7 @@ from db_mongo import (
     seed_admin_user,
     create_user,
     authenticate_user,
+    upsert_google_user,
     create_session,
     get_user_by_token,
     delete_session,
@@ -159,6 +160,19 @@ class GateHandler(SimpleHTTPRequestHandler):
             self.path = "/web/index.html"
             return super().do_GET()
 
+        if path in ("/privacy", "/privacy/"):
+            self.path = "/web/privacy.html"
+            return super().do_GET()
+
+        if path in ("/terms", "/terms/"):
+            self.path = "/web/terms.html"
+            return super().do_GET()
+
+        if path == "/api/auth/config":
+            return self._send_json(200, {
+                "google_client_id": (os.environ.get("GOOGLE_CLIENT_ID") or "").strip()
+            })
+
         if path.startswith("/images/"):
             bucket, dl_url, b2_token = _get_b2_auth()
             if bucket and dl_url and b2_token:
@@ -247,6 +261,40 @@ class GateHandler(SimpleHTTPRequestHandler):
         data = self._read_json_body()
         if data is None:
             return self._send_json(400, {"error": "Invalid JSON payload"})
+
+        if path == "/api/auth/google":
+            credential = (data.get("credential") or "").strip()
+            google_client_id = (os.environ.get("GOOGLE_CLIENT_ID") or "").strip()
+            if not google_client_id:
+                return self._send_json(503, {"error": "Google Sign-In is not configured on the server yet (missing GOOGLE_CLIENT_ID)."})
+            if not credential:
+                return self._send_json(400, {"error": "Missing Google credential token."})
+            try:
+                verify_url = f"https://oauth2.googleapis.com/tokeninfo?id_token={quote(credential)}"
+                with urllib.request.urlopen(verify_url, timeout=10) as resp:
+                    info = json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError:
+                return self._send_json(401, {"error": "Invalid or expired Google token."})
+            except Exception as e:
+                return self._send_json(502, {"error": f"Failed to verify Google token: {e}"})
+
+            if info.get("aud") != google_client_id:
+                return self._send_json(401, {"error": "Google token audience mismatch."})
+            if str(info.get("email_verified", "")).lower() != "true":
+                return self._send_json(401, {"error": "Google account email is not verified."})
+
+            user, err = upsert_google_user(
+                email=info.get("email", ""),
+                name=info.get("name", ""),
+                google_sub=info.get("sub", ""),
+                picture=info.get("picture", ""),
+            )
+            if err:
+                return self._send_json(400, {"error": err})
+            token = create_session(user["user_id"])
+            act = get_user_activity(user["user_id"])
+            cookie = f"gate_token={token}; Path=/; SameSite=Lax; Max-Age=2592000"
+            return self._send_json(200, {"ok": True, "user": user, "token": token, "activity": act}, [("Set-Cookie", cookie)])
 
         if path == "/api/auth/signup":
             user, err = create_user(

@@ -4,15 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GATE CS PYQ & Mock Test Simulator (2007–2026)</title>
+  <link rel="icon" type="image/png" href="/web/icon.png" />
   <link rel="stylesheet" href="/web/styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <!-- Top App Header (hidden during active exam mode) -->
   <header id="app-header" class="app-header">
     <div class="brand" id="brand-home" role="button" tabindex="0" title="Back to Mock Tests Home">
-      <div class="brand-badge">GATE CS</div>
+      <img src="/web/icon.png" alt="GATE CS" class="brand-icon-img" />
       <div>
-        <h1>PYQ &amp; CBT Mock Simulator</h1>
+        <h1>GATE CS • PYQ &amp; CBT Mock Simulator</h1>
         <span class="subtitle" id="header-meta">Loading question bank...</span>
       </div>
     </div>
@@ -409,37 +411,62 @@
     </section>
   </main>
 
-  <!-- MODAL: Login / Signup -->
+  <!-- MODAL: Login / Google Sign-In -->
   <div id="auth-modal" class="modal hidden">
     <div class="modal-backdrop"></div>
     <div class="modal-content modal-auth-box">
       <div class="panel-header">
-        <h3 id="auth-modal-title">Sign In to GATE CS Simulator</h3>
+        <div class="auth-modal-brand">
+          <img src="/web/icon.png" alt="GATE CS" class="auth-modal-icon" />
+          <h3 id="auth-modal-title">Sign In to GATE CS Simulator</h3>
+        </div>
         <button class="modal-close" id="auth-close">&times;</button>
       </div>
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" data-auth-mode="login" id="tab-auth-login">Sign In</button>
-        <button type="button" class="auth-tab" data-auth-mode="signup" id="tab-auth-signup">Create Account</button>
+      <div id="auth-reason" class="auth-reason hidden"></div>
+
+      <div id="google-signin-wrap" class="google-signin-wrap">
+        <p class="auth-lead">Sign in with your Google account to start mock tests, filter subject-wise PYQs, and sync your progress.</p>
+        <div id="google-btn-container" class="google-btn-container"></div>
+        <div id="google-not-configured" class="auth-hint hidden">
+          Google Sign-In is not configured yet (set <code>GOOGLE_CLIENT_ID</code> in your server environment).
+        </div>
       </div>
-      <form id="auth-form" class="settings-form">
-        <div class="form-group hidden" id="auth-name-group">
-          <label for="auth-name">Name</label>
-          <input type="text" id="auth-name" placeholder="Your full name" />
+
+      <div class="auth-divider">
+        <button type="button" class="auth-alt-toggle" id="btn-toggle-email-auth">Admin / Email Sign In ▾</button>
+      </div>
+
+      <div id="email-auth-section" class="hidden">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login" id="tab-auth-login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-mode="signup" id="tab-auth-signup">Create Account</button>
         </div>
-        <div class="form-group">
-          <label for="auth-email">Email Address</label>
-          <input type="email" id="auth-email" required placeholder="student@example.com" />
-        </div>
-        <div class="form-group">
-          <label for="auth-password">Password</label>
-          <input type="password" id="auth-password" required placeholder="Enter password" />
-        </div>
-        <div class="auth-error hidden" id="auth-error"></div>
-        <div class="form-actions">
-          <button type="button" class="btn btn-outline" id="auth-guest-btn">Continue as Guest</button>
-          <button type="submit" class="btn btn-primary" id="auth-submit-btn">Sign In</button>
-        </div>
-      </form>
+        <form id="auth-form" class="settings-form">
+          <div class="form-group hidden" id="auth-name-group">
+            <label for="auth-name">Name</label>
+            <input type="text" id="auth-name" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" required placeholder="student@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" required placeholder="Enter password" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="auth-submit-btn">Sign In</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-error hidden" id="auth-error"></div>
+      <div class="auth-legal">
+        By signing in, you agree to our <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+      </div>
+      <div class="form-actions" style="margin-top:10px;justify-content:center;">
+        <button type="button" class="btn btn-sm btn-outline" id="auth-guest-btn">Continue Browsing</button>
+      </div>
     </div>
   </div>
 
@@ -477,6 +504,10 @@
 
   <footer id="app-footer" class="app-footer">
     Made by <a href="https://github.com/Vamp-Niklaus/gate-cse" target="_blank" rel="noopener noreferrer">Vamp-Niklaus (GitHub)</a>
+    &nbsp;•&nbsp;
+    <a href="/privacy">Privacy Policy</a>
+    &nbsp;•&nbsp;
+    <a href="/terms">Terms of Service</a>
   </footer>
 
   <script src="/web/app.js"></script>

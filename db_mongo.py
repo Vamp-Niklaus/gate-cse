@@ -122,8 +122,62 @@ def sanitize_user(doc: dict) -> dict:
         "email": doc["email"],
         "role": doc.get("role", "user"),
         "theme": doc.get("theme", "light"),
+        "picture": doc.get("picture", ""),
+        "auth_provider": doc.get("auth_provider", "local"),
         "created_at": doc.get("created_at", ""),
     }
+
+
+def upsert_google_user(email: str, name: str = "", google_sub: str = "", picture: str = "", db=None) -> tuple[Optional[dict], Optional[str]]:
+    if db is None:
+        db = get_db()
+    email_norm = (email or "").strip().lower()
+    if not email_norm or "@" not in email_norm:
+        return None, "Google account did not provide a valid email."
+
+    now = utc_now_iso()
+    existing = db.users.find_one({"email": email_norm})
+    if existing:
+        updates = {
+            "updated_at": now,
+            "auth_provider": existing.get("auth_provider") or "google",
+        }
+        if google_sub:
+            updates["google_sub"] = google_sub
+        if picture:
+            updates["picture"] = picture
+        if name and not existing.get("name"):
+            updates["name"] = name.strip()
+        db.users.update_one({"user_id": existing["user_id"]}, {"$set": updates})
+        doc = db.users.find_one({"user_id": existing["user_id"]})
+        user_id = doc["user_id"]
+    else:
+        user_id = f"usr-{uuid.uuid4().hex[:10]}"
+        doc = {
+            "user_id": user_id,
+            "name": (name or email_norm.split("@")[0]).strip(),
+            "email": email_norm,
+            "password": "",
+            "google_sub": google_sub,
+            "picture": picture,
+            "auth_provider": "google",
+            "role": "user",
+            "theme": "light",
+            "created_at": now,
+            "updated_at": now,
+        }
+        db.users.insert_one(doc)
+
+    if not db.user_activity.find_one({"user_id": user_id}):
+        db.user_activity.insert_one({
+            "user_id": user_id,
+            "tests": [],
+            "practice": {},
+            "bookmarks": [],
+            "updated_at": now,
+        })
+
+    return sanitize_user(doc), None
 
 
 def create_user(email: str, password: str, name: str = "", db=None) -> tuple[Optional[dict], Optional[str]]:

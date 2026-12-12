@@ -131,11 +131,13 @@ async function init() {
   const prefs = loadUiPrefs();
   applyTheme(prefs.theme || "light");
 
-  const [allRes, papersRes, meRes] = await Promise.all([
+  const [allRes, papersRes, meRes, authCfg] = await Promise.all([
     fetch("/api/questions").then((r) => r.json()).catch(() => fetch("/json/all_questions.json").then((r) => r.json())),
     fetch("/api/papers").then((r) => r.json()),
     fetch("/api/auth/me", { headers: authHeaders() }).then((r) => r.json()).catch(() => ({ user: null, activity: null })),
+    fetch("/api/auth/config").then((r) => r.json()).catch(() => ({ google_client_id: "" })),
   ]);
+  state.googleClientId = authCfg?.google_client_id || "";
 
   state.allQuestions = allRes.questions || [];
   state.allQuestions.forEach((q) => {
@@ -164,6 +166,7 @@ async function init() {
   }
 
   syncAuthUI();
+  initGoogleSignIn();
   populateDropdowns();
   restoreBankPrefs();
   bindEvents();
@@ -323,8 +326,12 @@ function bindEvents() {
     $(`${prefix}-menu`).addEventListener("click", (e) => {
       const opt = e.target.closest(".custom-select-option");
       if (!opt) return;
-      setCustomSelectValue(prefix, opt.dataset.value);
       toggleCustomSelectMenu(prefix, false);
+      if (!state.user) {
+        openAuthModal("login", "Please sign in with Google to filter Subject-wise PYQs.");
+        return;
+      }
+      setCustomSelectValue(prefix, opt.dataset.value);
       state.bankPage = 1;
       saveBankPrefs();
       applyBankFilters();
@@ -344,6 +351,11 @@ function bindEvents() {
   });
 
   $("bank-search").addEventListener("input", () => {
+    if (!state.user) {
+      $("bank-search").value = "";
+      openAuthModal("login", "Please sign in with Google to search and filter PYQs.");
+      return;
+    }
     state.bankPage = 1;
     saveBankPrefs();
     applyBankFilters();
@@ -492,6 +504,10 @@ function renderPapersGrid() {
 }
 
 window.startPaperMock = function (paperId) {
+  if (!state.user) {
+    openAuthModal("login", "Please sign in with Google to start a mock test.");
+    return;
+  }
   const qs = state.allQuestions.filter((q) => q.paper === paperId).sort((a, b) => a.question_no - b.question_no);
   if (!qs.length) return alert("No questions found for this paper.");
   launchExam({
@@ -503,6 +519,10 @@ window.startPaperMock = function (paperId) {
 };
 
 function startCustomMock() {
+  if (!state.user) {
+    openAuthModal("login", "Please sign in with Google to start a custom mock test.");
+    return;
+  }
   const subj = $("custom-subject").value;
   const yrMode = $("custom-year").value;
   const count = parseInt($("custom-count").value, 10) || 20;
@@ -1236,16 +1256,103 @@ function renderReviewQuestions() {
 
 // ---------------- AUTH, SETTINGS & ADMIN ----------------
 let authMode = "login";
+let googleInitialized = false;
 
-function openAuthModal(mode = "login") {
+function initGoogleSignIn() {
+  const container = $("google-btn-container");
+  const hint = $("google-not-configured");
+  if (!container) return;
+
+  if (!state.googleClientId) {
+    container.innerHTML = "";
+    if (hint) hint.classList.remove("hidden");
+    return;
+  }
+  if (hint) hint.classList.add("hidden");
+
+  if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+    // GSI script still loading; retry briefly
+    setTimeout(initGoogleSignIn, 350);
+    return;
+  }
+
+  if (!googleInitialized) {
+    window.google.accounts.id.initialize({
+      client_id: state.googleClientId,
+      callback: handleGoogleCredentialResponse,
+    });
+    googleInitialized = true;
+  }
+  container.innerHTML = "";
+  window.google.accounts.id.renderButton(container, {
+    theme: document.documentElement.getAttribute("data-theme") === "dark" ? "filled_black" : "outline",
+    size: "large",
+    text: "continue_with",
+    shape: "rectangular",
+    width: 300,
+  });
+}
+
+async function handleGoogleCredentialResponse(response) {
+  const errEl = $("auth-error");
+  if (errEl) errEl.classList.add("hidden");
+  try {
+    const res = await fetch("/api/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ credential: response.credential }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      if (errEl) {
+        errEl.textContent = data.error || "Google Sign-In failed.";
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+    state.user = data.user;
+    state.token = data.token || "";
+    if (state.token) localStorage.setItem("gate_auth_token", state.token);
+    if (data.user.theme) applyTheme(data.user.theme);
+    state.activity = {
+      tests: data.activity?.tests || [],
+      practice: data.activity?.practice || {},
+      bookmarks: data.activity?.bookmarks || [],
+      notes: data.activity?.notes || {},
+    };
+    $("auth-modal").classList.add("hidden");
+    syncAuthUI();
+    renderDashboard();
+    applyBankFilters();
+    renderHistory();
+    $("save-indicator").textContent = "Saved";
+  } catch {
+    if (errEl) {
+      errEl.textContent = "Network error during Google Sign-In.";
+      errEl.classList.remove("hidden");
+    }
+  }
+}
+
+function openAuthModal(mode = "login", reason = "") {
   authMode = mode === "signup" ? "signup" : "login";
   $("tab-auth-login").classList.toggle("active", authMode === "login");
   $("tab-auth-signup").classList.toggle("active", authMode === "signup");
   $("auth-name-group").classList.toggle("hidden", authMode === "login");
   $("auth-modal-title").textContent = authMode === "login" ? "Sign In to GATE CS Simulator" : "Create Your GATE CS Account";
   $("auth-submit-btn").textContent = authMode === "login" ? "Sign In" : "Create Account";
+  const reasonEl = $("auth-reason");
+  if (reasonEl) {
+    if (reason) {
+      reasonEl.textContent = reason;
+      reasonEl.classList.remove("hidden");
+    } else {
+      reasonEl.classList.add("hidden");
+    }
+  }
   $("auth-error").classList.add("hidden");
   $("auth-modal").classList.remove("hidden");
+  initGoogleSignIn();
 }
 
 function bindAuthAndSettingsEvents() {
@@ -1254,6 +1361,10 @@ function bindAuthAndSettingsEvents() {
   $("auth-close").addEventListener("click", () => $("auth-modal").classList.add("hidden"));
   $("auth-guest-btn").addEventListener("click", () => $("auth-modal").classList.add("hidden"));
   document.querySelector("#auth-modal .modal-backdrop").addEventListener("click", () => $("auth-modal").classList.add("hidden"));
+
+  $("btn-toggle-email-auth")?.addEventListener("click", () => {
+    $("email-auth-section")?.classList.toggle("hidden");
+  });
 
   $("tab-auth-login").addEventListener("click", () => openAuthModal("login"));
   $("tab-auth-signup").addEventListener("click", () => openAuthModal("signup"));
