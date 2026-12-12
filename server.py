@@ -164,6 +164,10 @@ class GateHandler(SimpleHTTPRequestHandler):
 
         if path == "/":
             self.path = "/web/index.html"
+            return super().do_GET() if send_body else super().do_HEAD()
+
+        if path == "/favicon.ico":
+            self.path = "/web/favicon.ico"
             return super().do_GET() if send_body else super().do_HEAD() if send_body else super().do_HEAD()
 
         if path in ("/privacy", "/privacy/"):
