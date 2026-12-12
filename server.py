@@ -152,24 +152,30 @@ class GateHandler(SimpleHTTPRequestHandler):
         except Exception:
             return None
 
+    def do_HEAD(self):
+        return self._serve_get(send_body=False)
+
     def do_GET(self):
+        return self._serve_get(send_body=True)
+
+    def _serve_get(self, send_body=True):
         parsed = urlparse(self.path)
         path = parsed.path
 
         if path == "/":
             self.path = "/web/index.html"
-            return super().do_GET()
+            return super().do_GET() if send_body else super().do_HEAD() if send_body else super().do_HEAD()
 
         if path in ("/privacy", "/privacy/"):
             self.path = "/web/privacy.html"
-            return super().do_GET()
+            return super().do_GET() if send_body else super().do_HEAD() if send_body else super().do_HEAD()
 
         if path in ("/terms", "/terms/"):
             self.path = "/web/terms.html"
-            return super().do_GET()
+            return super().do_GET() if send_body else super().do_HEAD() if send_body else super().do_HEAD()
 
         if path == "/robots.txt":
-            host = self.headers.get("Host") or "localhost:8000"
+            host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "localhost:8000"
             proto = self.headers.get("X-Forwarded-Proto") or ("http" if host.startswith("localhost") or host.startswith("127.") else "https")
             body = (
                 "User-agent: *\n"
@@ -181,11 +187,12 @@ class GateHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", "text/plain; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            if send_body:
+                self.wfile.write(body)
             return
 
         if path == "/sitemap.xml":
-            host = self.headers.get("Host") or "localhost:8000"
+            host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "localhost:8000"
             proto = self.headers.get("X-Forwarded-Proto") or ("http" if host.startswith("localhost") or host.startswith("127.") else "https")
             base = f"{proto}://{host}"
             body = (
@@ -200,7 +207,8 @@ class GateHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", "application/xml; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            if send_body:
+                self.wfile.write(body)
             return
 
         gsc_file = (os.environ.get("GOOGLE_SITE_VERIFICATION_FILE") or "").strip().lstrip("/")
@@ -210,7 +218,8 @@ class GateHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            if send_body:
+                self.wfile.write(body)
             return
 
         if path == "/api/auth/config":
@@ -298,7 +307,7 @@ class GateHandler(SimpleHTTPRequestHandler):
             except Exception as e:
                 return self._send_json(500, {"error": str(e)})
 
-        return super().do_GET()
+        return super().do_GET() if send_body else super().do_HEAD()
 
     def do_POST(self):
         parsed = urlparse(self.path)
