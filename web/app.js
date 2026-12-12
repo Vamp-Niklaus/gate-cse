@@ -62,7 +62,7 @@ function syncAuthUI() {
     $("set-name").value = user.name || "";
     $("set-email").value = user.email || "";
   } else {
-    $("header-user-email").textContent = "Guest Mode";
+    $("header-user-email").textContent = "Guest";
     $("btn-open-auth").classList.remove("hidden");
     $("btn-logout").classList.add("hidden");
     $("nav-admin-tab").classList.add("hidden");
@@ -450,11 +450,11 @@ function renderDashboard() {
   const practicedCount = Object.keys(state.activity.practice).length;
 
   $("stat-total-qs").textContent = state.allQuestions.length;
-  $("stat-papers-sub").textContent = `2007 – 2026 (${state.papers.length} Papers)`;
+  $("stat-papers-sub").textContent = `PYQs (${state.papers.length} Papers)`;
   $("stat-tests-taken").textContent = completed.length;
-  $("stat-tests-paused").textContent = `${paused.length} in progress`;
+  $("stat-tests-paused").textContent = paused.length > 0 ? `Tests (${paused.length} paused)` : "Tests";
   $("stat-practiced").textContent = practicedCount;
-  $("stat-bookmarks").textContent = `${state.activity.bookmarks.length} bookmarked`;
+  $("stat-bookmarks").textContent = state.activity.bookmarks.length > 0 ? `Solved (${state.activity.bookmarks.length} ★)` : "Solved";
   $("paused-count-badge").textContent = paused.length;
 
   const graded = completed.filter((t) => t.summary && t.summary.gradedCount > 0);
@@ -1355,16 +1355,12 @@ function openAuthModal(mode = "login", reason = "") {
   $("tab-auth-login").classList.toggle("active", authMode === "login");
   $("tab-auth-signup").classList.toggle("active", authMode === "signup");
   $("auth-name-group").classList.toggle("hidden", authMode === "login");
-  $("auth-modal-title").textContent = authMode === "login" ? "Sign In to GATE CS PYQ" : "Create Your GATE CS PYQ Account";
+  $("auth-modal-title").textContent = authMode === "login" ? "Sign in to GATE CS PYQ" : "Create Account";
   $("auth-submit-btn").textContent = authMode === "login" ? "Sign In" : "Create Account";
   const reasonEl = $("auth-reason");
   if (reasonEl) {
-    if (reason) {
-      reasonEl.textContent = reason;
-      reasonEl.classList.remove("hidden");
-    } else {
-      reasonEl.classList.add("hidden");
-    }
+    reasonEl.textContent = reason || "Sync mock scores, bookmarks & subject filters.";
+    reasonEl.classList.toggle("has-reason", Boolean(reason));
   }
   $("auth-error").classList.add("hidden");
   $("auth-modal").classList.remove("hidden");

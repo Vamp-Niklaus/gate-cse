@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="512x512" href="/web/icon.png" />
   <link rel="apple-touch-icon" href="/web/icon.png" />
-  <link rel="stylesheet" href="/web/styles.css?v=3" />
+  <link rel="stylesheet" href="/web/styles.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,51 +41,55 @@
 <body>
   <!-- Top App Header (hidden during active exam mode) -->
   <header id="app-header" class="app-header">
-    <div class="brand" id="brand-home" role="button" tabindex="0" title="Back to Mock Tests Home">
-      <img src="/web/icon.png" alt="GATE CS PYQ" class="brand-icon-img" width="38" height="38" />
-      <div>
-        <h1>GATE CS PYQ</h1>
-        <span class="subtitle" id="header-meta">Loading question bank...</span>
+    <div class="header-top-row">
+      <div class="brand" id="brand-home" role="button" tabindex="0" title="Back to Mock Tests Home">
+        <img src="/web/icon.png" alt="GATE CS PYQ" class="brand-icon-img" width="34" height="34" />
+        <div class="brand-text">
+          <h1>GATE CS PYQ</h1>
+          <span class="subtitle" id="header-meta">2007–2026 • 32 Papers</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="user-chip" id="header-user-bar">
+          <span class="user-email-label" id="header-user-email">Guest</span>
+          <button class="btn btn-sm btn-primary" id="btn-open-auth">Sign In</button>
+          <button class="btn btn-sm btn-outline hidden" id="btn-logout">Logout</button>
+        </div>
       </div>
     </div>
-    <nav class="nav-tabs">
+    <nav class="nav-tabs" aria-label="Primary Navigation">
       <button class="nav-tab active" data-view="dashboard">Mock Tests</button>
       <button class="nav-tab" data-view="bank">PYQs</button>
       <button class="nav-tab" data-view="history">Past Tests &amp; Review</button>
       <button class="nav-tab" data-view="settings">Settings</button>
       <button class="nav-tab hidden" data-view="admin" id="nav-admin-tab">Admin</button>
     </nav>
-    <div class="header-right">
-      <div class="user-chip" id="header-user-bar">
-        <span class="user-email-label" id="header-user-email">Guest Mode</span>
-        <button class="btn btn-sm btn-primary" id="btn-open-auth">Sign In</button>
-        <button class="btn btn-sm btn-outline hidden" id="btn-logout">Logout</button>
-      </div>
-    </div>
   </header>
 
   <!-- VIEW 1: DASHBOARD & MOCK TEST LAUNCHER -->
   <main id="view-dashboard" class="view active">
-    <section class="stats-grid" id="dashboard-stats">
-      <div class="stat-card">
-        <div class="stat-label">Total PYQs</div>
-        <div class="stat-value" id="stat-total-qs">–</div>
-        <div class="stat-sub" id="stat-papers-sub">2007 – 2026 (32 Papers)</div>
+    <section class="overview-bar" id="dashboard-stats">
+      <div class="overview-intro">
+        <h2>GATE CS CBT Simulator</h2>
+        <p>Official papers (2007–2026) &amp; custom subject mocks with real exam timer.</p>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Mock Tests Taken</div>
-        <div class="stat-value" id="stat-tests-taken">0</div>
-        <div class="stat-sub" id="stat-tests-paused">0 in progress</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Questions Practiced</div>
-        <div class="stat-value" id="stat-practiced">0</div>
-        <div class="stat-sub" id="stat-bookmarks">0 bookmarked</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Avg Mock Accuracy</div>
-        <div class="stat-value" id="stat-accuracy">–</div>
-        <div class="stat-sub">Across graded tests</div>
+      <div class="overview-metrics">
+        <div class="metric-item">
+          <span class="metric-num" id="stat-total-qs">–</span>
+          <span class="metric-lbl" id="stat-papers-sub">PYQs</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-num" id="stat-tests-taken">0</span>
+          <span class="metric-lbl" id="stat-tests-paused">Tests</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-num" id="stat-practiced">0</span>
+          <span class="metric-lbl" id="stat-bookmarks">Solved</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-num" id="stat-accuracy">–</span>
+          <span class="metric-lbl">Accuracy</span>
+        </div>
       </div>
     </section>
 
@@ -93,8 +97,7 @@
       <!-- Custom Subject Mock Builder -->
       <section class="panel">
         <div class="panel-header">
-          <h2>Start Custom / Subject-wise Mock Test</h2>
-          <span class="badge badge-blue">Customizable</span>
+          <h2>Custom Mock Test</h2>
         </div>
         <div class="form-grid">
           <div class="form-group">
@@ -444,28 +447,21 @@
   <div id="auth-modal" class="modal hidden">
     <div class="modal-backdrop"></div>
     <div class="modal-content modal-auth-box">
-      <div class="panel-header">
-        <div class="auth-modal-brand">
-          <img src="/web/icon.png" alt="GATE CS PYQ" class="auth-modal-icon" width="30" height="30" />
-          <h3 id="auth-modal-title">Sign In to GATE CS PYQ</h3>
-        </div>
-        <button class="modal-close" id="auth-close">&times;</button>
+      <button class="modal-close auth-modal-close" id="auth-close" aria-label="Close">&times;</button>
+      <div class="auth-hero">
+        <img src="/web/icon.png" alt="GATE CS PYQ" class="auth-modal-icon" width="44" height="44" />
+        <h3 id="auth-modal-title">Sign in to GATE CS PYQ</h3>
+        <p id="auth-reason" class="auth-sub">Sync mock scores, bookmarks &amp; subject filters.</p>
       </div>
-      <div id="auth-reason" class="auth-reason hidden"></div>
 
       <div id="google-signin-wrap" class="google-signin-wrap">
-        <p class="auth-lead">Sign in with your Google account to start mock tests, filter subject-wise PYQs, and sync your progress.</p>
         <div id="google-btn-container" class="google-btn-container"></div>
         <div id="google-not-configured" class="auth-hint hidden">
-          Google Sign-In is not configured yet (set <code>GOOGLE_CLIENT_ID</code> in your server environment).
+          Google Sign-In is not configured yet (<code>GOOGLE_CLIENT_ID</code> missing).
         </div>
       </div>
 
-      <div class="auth-divider">
-        <button type="button" class="auth-alt-toggle" id="btn-toggle-email-auth">Admin / Email Sign In ▾</button>
-      </div>
-
-      <div id="email-auth-section" class="hidden">
+      <div id="email-auth-section" class="email-auth-section hidden">
         <div class="auth-tabs">
           <button type="button" class="auth-tab active" data-auth-mode="login" id="tab-auth-login">Sign In</button>
           <button type="button" class="auth-tab" data-auth-mode="signup" id="tab-auth-signup">Create Account</button>
@@ -473,29 +469,30 @@
         <form id="auth-form" class="settings-form">
           <div class="form-group hidden" id="auth-name-group">
             <label for="auth-name">Name</label>
-            <input type="text" id="auth-name" placeholder="Your full name" />
+            <input type="text" id="auth-name" placeholder="Your name" />
           </div>
           <div class="form-group">
-            <label for="auth-email">Email Address</label>
-            <input type="email" id="auth-email" required placeholder="student@example.com" />
+            <label for="auth-email">Email</label>
+            <input type="email" id="auth-email" required placeholder="admin@example.com" />
           </div>
           <div class="form-group">
             <label for="auth-password">Password</label>
-            <input type="password" id="auth-password" required placeholder="Enter password" />
+            <input type="password" id="auth-password" required placeholder="Password" />
           </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="auth-submit-btn">Sign In</button>
-          </div>
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn" style="width:100%;">Sign In</button>
         </form>
       </div>
 
       <div class="auth-error hidden" id="auth-error"></div>
-      <div class="auth-legal">
-        By signing in, you agree to our <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+
+      <div class="auth-footer-links">
+        <button type="button" class="auth-link-btn" id="btn-toggle-email-auth">Admin login</button>
+        <span>·</span>
+        <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+        <span>·</span>
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
       </div>
-      <div class="form-actions" style="margin-top:10px;justify-content:center;">
-        <button type="button" class="btn btn-sm btn-outline" id="auth-guest-btn">Continue Browsing</button>
-      </div>
+      <button type="button" class="hidden" id="auth-guest-btn"></button>
     </div>
   </div>
 
@@ -539,6 +536,6 @@
     <a href="/terms">Terms of Service</a>
   </footer>
 
-  <script src="/web/app.js?v=3"></script>
+  <script src="/web/app.js?v=4"></script>
 </body>
 </html>
