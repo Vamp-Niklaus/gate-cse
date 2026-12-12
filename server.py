@@ -168,6 +168,51 @@ class GateHandler(SimpleHTTPRequestHandler):
             self.path = "/web/terms.html"
             return super().do_GET()
 
+        if path == "/robots.txt":
+            host = self.headers.get("Host") or "localhost:8000"
+            proto = self.headers.get("X-Forwarded-Proto") or ("http" if host.startswith("localhost") or host.startswith("127.") else "https")
+            body = (
+                "User-agent: *\n"
+                "Allow: /\n"
+                "Disallow: /api/\n\n"
+                f"Sitemap: {proto}://{host}/sitemap.xml\n"
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path == "/sitemap.xml":
+            host = self.headers.get("Host") or "localhost:8000"
+            proto = self.headers.get("X-Forwarded-Proto") or ("http" if host.startswith("localhost") or host.startswith("127.") else "https")
+            base = f"{proto}://{host}"
+            body = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f'  <url><loc>{base}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n'
+                f'  <url><loc>{base}/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>\n'
+                f'  <url><loc>{base}/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>\n'
+                '</urlset>\n'
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/xml; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        gsc_file = (os.environ.get("GOOGLE_SITE_VERIFICATION_FILE") or "").strip().lstrip("/")
+        if gsc_file and path == f"/{gsc_file}":
+            body = f"google-site-verification: {gsc_file}\n".encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
         if path == "/api/auth/config":
             return self._send_json(200, {
                 "google_client_id": (os.environ.get("GOOGLE_CLIENT_ID") or "").strip()

@@ -1339,7 +1339,7 @@ function openAuthModal(mode = "login", reason = "") {
   $("tab-auth-login").classList.toggle("active", authMode === "login");
   $("tab-auth-signup").classList.toggle("active", authMode === "signup");
   $("auth-name-group").classList.toggle("hidden", authMode === "login");
-  $("auth-modal-title").textContent = authMode === "login" ? "Sign In to GATE CS Simulator" : "Create Your GATE CS Account";
+  $("auth-modal-title").textContent = authMode === "login" ? "Sign In to GATE CS PYQ" : "Create Your GATE CS PYQ Account";
   $("auth-submit-btn").textContent = authMode === "login" ? "Sign In" : "Create Account";
   const reasonEl = $("auth-reason");
   if (reasonEl) {
