@@ -82,12 +82,13 @@ function formatTime(sec) {
 }
 
 async function saveActivity() {
+  const si = $("save-indicator");
   if (!state.user) {
     localStorage.setItem("gate_activity_guest", JSON.stringify(state.activity));
-    $("save-indicator").textContent = "Saved (Guest)";
+    if (si) si.textContent = "Saved (Guest)";
     return;
   }
-  $("save-indicator").textContent = "Saving...";
+  if (si) si.textContent = "Saving...";
   localStorage.setItem(`gate_activity_${state.user.user_id}`, JSON.stringify(state.activity));
   try {
     const res = await fetch("/api/activity", {
@@ -95,9 +96,9 @@ async function saveActivity() {
       headers: authHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify(state.activity),
     });
-    $("save-indicator").textContent = res.ok ? "Saved" : "Saved (Local)";
+    if (si) si.textContent = res.ok ? "Saved" : "Saved (Local)";
   } catch {
-    $("save-indicator").textContent = "Saved (Local)";
+    if (si) si.textContent = "Saved (Local)";
   }
 }
 
@@ -221,6 +222,16 @@ function toggleCustomSelectMenu(prefix, open) {
 }
 
 function restoreBankPrefs() {
+  if (!state.user) {
+    const latestPaper = state.papers.length ? state.papers[state.papers.length - 1].id : "ALL";
+    setCustomSelectValue("bank-subject", "ALL");
+    setCustomSelectValue("bank-paper", latestPaper);
+    setCustomSelectValue("bank-type", "ALL");
+    setCustomSelectValue("bank-status", "ALL");
+    $("bank-search").value = "";
+    state.bankPage = 1;
+    return;
+  }
   const p = loadUiPrefs();
   setCustomSelectValue("bank-subject", p.bankSubject || "ALL");
   setCustomSelectValue("bank-paper", p.bankPaper || "ALL");
@@ -585,6 +596,10 @@ function applyBankFilters() {
 }
 
 function goBankPage(delta, scrollToTop = false) {
+  if (!state.user) {
+    openAuthModal("login", "Please sign in with Google to browse more PYQ pages.");
+    return;
+  }
   const maxPage = Math.max(1, Math.ceil(state.bankFiltered.length / 25));
   const next = state.bankPage + delta;
   if (next >= 1 && next <= maxPage) {
@@ -1323,9 +1338,10 @@ async function handleGoogleCredentialResponse(response) {
     $("auth-modal").classList.add("hidden");
     syncAuthUI();
     renderDashboard();
+    restoreBankPrefs();
     applyBankFilters();
     renderHistory();
-    $("save-indicator").textContent = "Saved";
+    if ($("save-indicator")) $("save-indicator").textContent = "Saved";
   } catch {
     if (errEl) {
       errEl.textContent = "Network error during Google Sign-In.";
@@ -1403,9 +1419,10 @@ function bindAuthAndSettingsEvents() {
       $("auth-password").value = "";
       syncAuthUI();
       renderDashboard();
+      restoreBankPrefs();
       applyBankFilters();
       renderHistory();
-      $("save-indicator").textContent = "Saved";
+      if ($("save-indicator")) $("save-indicator").textContent = "Saved";
     } catch {
       errEl.textContent = "Network error while signing in.";
       errEl.classList.remove("hidden");
@@ -1424,6 +1441,7 @@ function bindAuthAndSettingsEvents() {
     }
     syncAuthUI();
     renderDashboard();
+    restoreBankPrefs();
     applyBankFilters();
     renderHistory();
     if ($("view-admin").classList.contains("active")) switchView("dashboard");
